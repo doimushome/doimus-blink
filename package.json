@@ -1,0 +1,31 @@
+{
+  "name": "doimus-blink",
+  "version": "1.0.0",
+  "description": "Doimus plugin for Amazon Blink cameras — snapshots, motion, battery and arm/disarm via your own Blink account",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "doimus": {
+    "type": "native",
+    "permissions": [
+      "camera"
+    ],
+    "test_action": "testConfig",
+    "actions": [
+      {
+        "name": "blink.refresh",
+        "label": "Refresh",
+        "scope": "device"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-blink.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-blink/issues",
+  "homepage": "https://github.com/doimushome/doimus-blink#readme"
+}

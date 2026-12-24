@@ -1,0 +1,42 @@
+doimus-blink
+Copyright 2024-2026 Matteo Crippa
+
+This product's protocol knowledge comes from third parties. No code from any of
+them is included; the implementation was written independently for Doimus.
+
+------------------------------------------------------------------------------
+
+homebridge-blink-security
+https://github.com/BitWise-0x/homebridge-blink-security
+Licence: GPL-3.0
+Purpose: protocol reference only.
+
+Protocol reference only. No code from this project is included; the
+implementation was written independently for Doimus.
+
+------------------------------------------------------------------------------
+
+homebridge-blink-for-home
+https://github.com/colinbendell/homebridge-blink-for-home
+Licence: MIT
+Purpose: protocol reference only (endpoint list and the documented request and
+response shapes of the Blink cloud API).
+
+Protocol reference only. No code from this project is included; the
+implementation was written independently for Doimus.
+
+------------------------------------------------------------------------------
+
+blinkpy
+https://github.com/fronzbot/blinkpy
+Licence: MIT
+Purpose: protocol reference only (BlinkMonitorProtocol notes, the OAuth v2
+sign-in sequence and the thumbnail path rules).
+
+Protocol reference only. No code from this project is included; the
+implementation was written independently for Doimus.
+
+------------------------------------------------------------------------------
+
+Because no third-party code is included, this plugin is released under the MIT
+License (see LICENSE.md).

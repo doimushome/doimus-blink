@@ -1,0 +1,63 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "signIn": {
+        "type": "web_login",
+        "title": "Sign in with Blink",
+        "description": "Sign in to your Amazon Blink account. Your email and password are sent only to Blink to sign in and are never saved on this hub — the session token Blink returns is kept on the hub's data directory (mode 0600) and renewed automatically. Blink emails a verification code for a new sign-in; enter it on the next step.",
+        "buttonLabel": "Sign in with Blink",
+        "doneLabel": "Signed in",
+        "action": "blink.login",
+        "codeAction": "blink.loginCode",
+        "statusAction": "blink.status",
+        "submitLabel": "Sign in",
+        "fields": [
+          { "name": "email", "label": "E-mail", "type": "text", "placeholder": "you@example.com", "autocomplete": "username" },
+          { "name": "password", "label": "Password", "type": "password", "autocomplete": "current-password" }
+        ]
+      },
+      "poll_seconds": {
+        "type": "integer",
+        "title": "How often to check the cameras (seconds)",
+        "default": 30,
+        "minimum": 10,
+        "maximum": 300,
+        "advanced": true,
+        "description": "How often the plugin reads your Blink account. Blink rate-limits a busy account, so the default is fine for almost everyone."
+      },
+      "snapshots_enabled": {
+        "type": "boolean",
+        "title": "Camera snapshots",
+        "default": true,
+        "advanced": true,
+        "description": "Show the latest picture from each camera in the app. Turning this off saves battery on wireless cameras."
+      },
+      "snapshot_seconds": {
+        "type": "integer",
+        "title": "Snapshot interval for mains cameras (seconds)",
+        "default": 300,
+        "minimum": 60,
+        "maximum": 3600,
+        "advanced": true,
+        "description": "How often a mains-powered camera's picture is refreshed when Blink reports a new one."
+      },
+      "battery_snapshot_seconds": {
+        "type": "integer",
+        "title": "Snapshot interval for battery cameras (seconds)",
+        "default": 600,
+        "minimum": 300,
+        "maximum": 7200,
+        "advanced": true,
+        "description": "Wireless cameras take at most one snapshot per this many seconds, so their batteries last longer."
+      },
+      "arm_switches": {
+        "type": "boolean",
+        "title": "Arm / disarm switches",
+        "default": true,
+        "advanced": true,
+        "description": "Add one on/off switch per Blink home, so arming and disarming shows up in the app and can drive automations."
+      }
+    }
+  }
+}
