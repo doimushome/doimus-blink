@@ -25,7 +25,7 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('config.schema.json', 'utf8'))"
       - name: Syntax check entrypoint
         run: |
-          MAIN="$(node -p "require('./package.json').main || 'index.js')"
+          MAIN="$(node -p "require('./package.json').main || 'index.js'")"
           node --check "$MAIN"
       - name: Test
         run: npm ci && npm test
