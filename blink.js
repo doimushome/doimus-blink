@@ -61,6 +61,7 @@ const TOKEN_EARLY_MS = 60 * 1000; // refresh this long before the token expires
 const RATE_LIMIT_BASE_MS = 60 * 1000;
 const RATE_LIMIT_MAX_MS = 15 * 60 * 1000;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+const MAX_REDIRECTS = 5;
 const PENDING_TTL_MS = 15 * 60 * 1000; // how long a sign-in may wait for its code
 const SESSION_FILE = "doimus-blink-session.json";
 
@@ -225,7 +226,6 @@ function httpsRequest(options, redirectCount = 0) {
     jar = null,
     followRedirects = true,
     timeoutMs = REQUEST_TIMEOUT_MS,
-    maxRedirects = 5,
   } = options;
 
   return new Promise((resolve, reject) => {
@@ -256,7 +256,7 @@ function httpsRequest(options, redirectCount = 0) {
         const location = typeof res.headers.location === "string" ? res.headers.location : "";
 
         if (followRedirects && location && REDIRECT_STATUSES.has(status)) {
-          if (redirectCount >= maxRedirects) {
+          if (redirectCount >= MAX_REDIRECTS) {
             reject(new Error("Blink redirected too many times"));
             return;
           }
@@ -469,16 +469,13 @@ class BlinkClient {
   }
 
   formHeaders() {
-    const cookie = this.jar.header(new URL(OAUTH_BASE).hostname);
-    const headers = {
+    return {
       "User-Agent": BROWSER_UA,
       Accept: "*/*",
       "Content-Type": "application/x-www-form-urlencoded",
       Origin: OAUTH_BASE,
       Referer: `${OAUTH_BASE}${SIGNIN_PATH}`,
     };
-    if (cookie) headers.Cookie = cookie;
-    return headers;
   }
 
   async openSignInPage(challenge) {
@@ -587,14 +584,12 @@ class BlinkClient {
   // Steps three to five: take the authorization code, trade it for tokens and
   // read which account and region they belong to.
   async finishSignIn(verifier) {
-    const cookie = this.jar.header(new URL(OAUTH_BASE).hostname);
     const codeRes = await this.send({
       url: `${OAUTH_BASE}${AUTHORIZE_PATH}`,
       headers: {
         "User-Agent": BROWSER_UA,
         Accept: "*/*",
         Referer: `${OAUTH_BASE}${SIGNIN_PATH}`,
-        ...(cookie ? { Cookie: cookie } : {}),
       },
       jar: this.jar,
       followRedirects: false,
@@ -888,6 +883,4 @@ module.exports = {
   // exported for the tests
   __csrfFromHtml: csrfFromHtml,
   __codeFromLocation: codeFromLocation,
-  __createCookieJar: createCookieJar,
-  OAUTH_BASE,
 };

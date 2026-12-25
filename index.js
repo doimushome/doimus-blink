@@ -205,7 +205,6 @@ function syncDevices(state, home, cameras) {
           state: { on: armed },
         });
         state.devices.set(id, { kind: "arm", networkId: network.id });
-        state.meta.set(id, {});
         note("info", `Registered arm switch: ${network.name || network.id}`);
       } else {
         api.updateDeviceState(id, { on: armed });
